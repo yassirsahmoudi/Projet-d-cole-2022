@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title> © 2022 - Créé par Sahmoudi </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            touch-action: manipulation;
+        }
+
+        body {
+            
+            background-color: #ffff00;
+            
+            background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: "Comic Sans MS", "Chalkboard SE", cursive; 
+
+        .main-card {
+            background: #eb27b0; 
+            width: 95%;
+            max-width: 400px;
+            padding: 40px 10px;
+            border: 10px dashed #12121f; 
+            box-shadow: 20px 20px 0px #264123; 
+            text-align: center;
+            position: relative;
+        }
+
+        .reset-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #fff;
+            border: 2px solid #000;
+            color: #000;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #b1f795;
+            background: #000;
+            margin-bottom: 30px;
+            transform: rotate(-2deg); 
+        }
+
+        .playground {
+            height: 200px;
+            position: relative;
+            background: #51bccf; 
+            border: 5px double #ff0000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button.btn {
+            width: 100px;
+            height: 60px;
+            font-weight: 900;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border: 5px outset #fff;
+        }
+
+        #yesBtn {
+            background: #f33b03;
+            color: #000;
+            position: absolute;
+            z-index: 100;
+        }
+
+        #noBtn {
+            background: #000080;
+            color: #fff;
+            position: absolute;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #000;
+            background: #f3f1f1;
+            border: 2px solid #000;
+            min-height: 60px;
+            padding: 5px;
+        }
+
+        
+        marquee {
+            background: #000;
+            color: #df6310;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <marquee>⚠️ © 2022 - Créé par Sahmoudi  - Développement Web⚠️</marquee>
+        <button class="reset-btn" onclick="resetGame()">🔄</button>
+        
+        <h1 id="question">واش باغي تنجح؟</h1>
+        
+        <div class="playground" id="playArea">
+            <button id="yesBtn" class="btn" onclick="handleYes()">نعم</button>
+            <button id="noBtn" class="btn" onclick="handleNo()">لا</button>
+        </div>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        let yesCount = 0;
+        let hasPressedYes = false;
+        
+        const savageMessages = [
+            "ولدي متيقش فراسك راك مغتنجحش 🙄",            
+            "ان شاء الله العام جاي غتنجخ 💀",
+            "صافي غير سد الموقع، النجاح في جهة ونتا في جهة!",
+            "والله لا طفرتيه بهاد العكز اللي فيك أ وليدي 💀",
+            "واش كتيق براسك؟ راه حتى الذبانة عندها أمل كثر منك!",
+            "ههه ضحكتيني، سير بيع الهندية أحسن ليك 🌵",
+            "حتى جوجل ماب ملقاش الطريق ديال النجاح ديالك! 📍",
+            "بهاد العقلية، حدك العتبة ديال الدار ما تفوتهاش!",
+            "والله ما تنجح إلا بقيتي هنا كتبرك! 🤣",            
+            "راك غير كتضيع الضوء، طفي التلفون وسير تنعس."
+        ];
+
+        const yesBtn = document.getElementById('yesBtn');
+        const playArea = document.getElementById('playArea');
+        const messageEl = document.getElementById('message');
+
+        function setInitial() {
+            yesBtn.style.left = '10px'; 
+            document.getElementById('noBtn').style.right = '10px';
+            yesBtn.style.top = '50%';
+            yesBtn.style.transform = 'translateY(-50%)';
+        }
+        setInitial();
+
+        function handleYes() {
+            hasPressedYes = true;
+            let randomMsg = savageMessages[Math.floor(Math.random() * savageMessages.length)];
+            messageEl.innerText = randomMsg;
+            
+            yesCount++;
+
+            const areaW = playArea.clientWidth;
+            const areaH = playArea.clientHeight;
+            const btnW = yesBtn.clientWidth;
+            const btnH = yesBtn.clientHeight;
+
+            const newX = Math.random() * (areaW - btnW);
+            const newY = Math.random() * (areaH - btnH);
+
+            yesBtn.style.left = newX + 'px';
+            yesBtn.style.top = newY + 'px';
+            yesBtn.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)'; 
+        }
+
+        function handleNo() {
+            if (!hasPressedYes) {
+                messageEl.innerText = "لا؟ متأكد راك غتنجح ولكن خاصك الخدمة يا بطل! 💪";
+            } else {
+                messageEl.innerText = "راني متأكد مغتنجحش هههه، غير تهنى! 🤡";
+            }
+        }
+
+        function resetGame() {
+            yesCount = 0;
+            hasPressedYes = false;
+            messageEl.innerText = "نصحك سير تنعس";
+            setInitial();
+        }
+    </script>
+</body>
+</html>
